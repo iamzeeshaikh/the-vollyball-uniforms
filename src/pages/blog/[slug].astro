@@ -3,6 +3,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import CTASection from '../../components/CTASection.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { blogContent, getBlogContent } from '../../data/blogContent';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 
 export function getStaticPaths() {
   return blogContent.map((post) => ({ params: { slug: post.slug } }));
@@ -22,6 +24,11 @@ const breadcrumbs = [
   { label: 'Blog', href: '/blog/' },
   { label: post.title },
 ];
+
+// og:image comes from the post's own image when that file exists in public/;
+// otherwise SEOHead keeps the site default.
+const imagePath = post.image.replace(/^https?:\/\/[^/]+/, '');
+const ogImage = existsSync(join(process.cwd(), 'public', imagePath)) ? imagePath : undefined;
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -54,6 +61,8 @@ const faqSchema = {
   description={post.metaDescription}
   schema={postFaqs.length ? [articleSchema, faqSchema] : [articleSchema]}
   canonical={url}
+  ogImage={ogImage}
+  type="article"
 >
   <div class="bg-gray-50 border-b border-gray-200">
     <div class="max-w-7xl mx-auto px-4"><Breadcrumbs items={breadcrumbs} /></div>

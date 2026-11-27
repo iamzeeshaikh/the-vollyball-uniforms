@@ -1,3 +1,5 @@
+import { blogContent } from './blogContent';
+
 export interface BlogPost {
   title: string;
   slug: string;
@@ -8,7 +10,7 @@ export interface BlogPost {
   category: string;
 }
 
-export const blogPosts: BlogPost[] = [
+const listedPosts: BlogPost[] = [
   {
     title: 'How to Choose Custom Volleyball Uniforms for Your Team',
     slug: 'how-to-choose-custom-volleyball-uniforms',
@@ -126,4 +128,21 @@ export const blogPosts: BlogPost[] = [
     readTime: '6 min read',
     category: 'Education',
   },
+];
+
+// Posts added to blogContent.ts appear on the blog index automatically; the
+// hand-written entries above keep their own wording and order.
+export const blogPosts: BlogPost[] = [
+  ...listedPosts,
+  ...blogContent
+    .filter((p) => !listedPosts.some((l) => l.slug === p.slug))
+    .map((p) => ({
+      title: p.title,
+      slug: p.slug,
+      publishDate: p.publishDate,
+      excerpt: p.metaDescription,
+      author: 'The Volleyball Uniforms Team',
+      readTime: p.readTime,
+      category: p.category,
+    })),
 ];
