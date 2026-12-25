@@ -36,6 +36,8 @@ const faqs = [
   { question: "Can I order matching practice jerseys with the youth game uniform set?", answer: "Yes. Many youth programs order game jerseys, matching game shorts, and practice jerseys in a single production run. Bundling practice and game uniforms produces better pricing and ensures every piece of your team's apparel is visually coordinated. See our volleyball practice jerseys for details." },
   { question: "How far in advance should I order youth volleyball uniforms?", answer: "Plan to order 3–4 weeks before your first game. Standard production is 10–14 business days after design approval. Allow extra time at the start of the season when collecting sizes from parents — this is often the longest part of the process. Rush production in 5–7 business days is available if your timeline is tight." },  { question: 'What happens if youth players grow significantly between ordering and the start of the season?', answer: 'We recommend ordering at the start of the spring or summer before a fall season to allow time for accurate sizing. If a player grows between the order date and the first game, a replacement piece in the new size can be ordered using the existing design. For youth programs, we suggest ordering a few extra jerseys in the most common sizes to handle late additions and unexpected size changes.' },
   { question: 'Do you offer multi-season pricing for recurring youth league uniform programs?', answer: 'Yes. Leagues that commit to ordering uniforms for multiple consecutive seasons qualify for multi-season pricing agreements. We maintain the league\'s design on file and streamline each season\'s reorder — you provide an updated roster and sizing information and we handle the rest. Schools and recreational organizations with consistent annual enrollment benefit most from these arrangements.' },
+  { question: "Can you make uniforms for an AAU volleyball club?", answer: "Yes. Send your tournament's uniform rules with the order, and we will check the numbers and colors against them on your proof." },
+  { question: "Does the libero need a different jersey?", answer: "Usually, yes. The libero normally wears a clearly contrasting color. Check your event rules and tell us which player it is." },
 ];
 
 const schema = {
@@ -67,8 +69,8 @@ import InlineQuoteSection from '../../components/InlineQuoteSection.astro';
 ---
 
 <BaseLayout
-  title="Youth Volleyball Uniforms — Custom Sets for Young Players | The Volleyball Uniforms"
-  description="Custom youth volleyball uniform sets in YXS–YXL. Jersey and matching shorts for girls' and boys' programs, full sublimation, no minimums."
+  title={"Youth Volleyball Uniforms | Club, AAU & School Team Sets"}
+  description={"Custom youth volleyball uniforms with matching jersey and shorts, names and numbers. Girls' and boys' cuts in YXS to YXL for school, club and AAU teams."}
   schema={schema}
   canonical="https://thevolleyballuniforms.com/youth-volleyball-uniforms/"
   ogImage={product.images[0]}
@@ -89,7 +91,7 @@ import InlineQuoteSection from '../../components/InlineQuoteSection.astro';
             <span class="text-sm text-gray-500">4.8 / 5 (89 reviews)</span>
           </div>
           <ProductPrice product={product} />
-          <p class="text-gray-600 leading-relaxed mb-6">Complete youth volleyball uniform sets for young players who deserve the same quality as the pros. Jersey and matching shorts in youth sizes with full sublimation, individual names and numbers, and gender-appropriate cuts for girls' and boys' programs.</p>
+          <p class="text-gray-600 leading-relaxed mb-6">Matching jersey and shorts sets for school, club and AAU volleyball teams. Every set is made in your colors with the player's name and number, in girls' and boys' cuts from YXS to YXL.</p>
           <div class="space-y-3 mb-8">
             {["Youth sizes YXS–YXL for jersey and shorts","Girls' cuts (2\"–3\" inseam with liner option)","Boys' cuts (5\"–7\" inseam)","Full sublimation — unlimited color options","Individual player names and numbers","No minimum order quantity",'AAU and USAV youth league compliant'].map(f => (
               <div class="flex items-center gap-3 text-sm text-gray-700">
@@ -108,6 +110,9 @@ import InlineQuoteSection from '../../components/InlineQuoteSection.astro';
 
   <section class="py-16 bg-gray-50">
     <div class="max-w-4xl mx-auto px-4 prose-custom">
+      <h2>AAU volleyball uniforms: check these before you order</h2><ul><li>Number size and placement, front and back</li><li>Contrast between the number and the jersey</li><li>Whether the libero needs a clearly different jersey</li><li>Any limits on logos</li></ul><p>Rules can change between seasons and events. Our guide to <a href="/blog/club-volleyball-uniform-rules-usav-aau/">club volleyball uniform rules for USAV and AAU</a> covers the common points. Send us the current uniform page for your tournament and we will set the proof up to match it.</p>
+      <h2>How to choose the best youth volleyball uniform</h2><div class="overflow-x-auto"><table><tr><th>Look for</th><th>Why it matters</th></tr><tr><td>Separate jersey and shorts sizes</td><td>Young players rarely wear the same size in both</td></tr><tr><td>Printed-in color</td><td>Nothing to peel after repeated washing</td></tr><tr><td>Design kept on file</td><td>Late players get a matching set</td></tr></table></div>
+
       <h2>Youth Uniform Set Sizing: Getting Jersey and Shorts Right Together</h2>
       <p>Youth volleyball uniform sizing is complicated by the fact that jersey fit and shorts fit are governed by different body measurements that develop at different rates in growing athletes. Jersey size follows shoulder width and chest circumference; shorts size follows waist and hip circumference. A 10-year-old who measures into a YM jersey may require YL or YXL shorts depending on their proportions. Using a single size for both pieces — common in hastily organized youth programs — results in uniform combinations that look visually wrong even when individual pieces are the correct size.</p>
       <p>Our process collects jersey size and shorts size independently for every player. The <a href="/size-guide/">volleyball uniform size guide</a> includes separate measurement charts for jersey fit and shorts fit and can be shared with parents during registration to collect accurate measurements before the order deadline.</p>
