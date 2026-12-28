@@ -2,6 +2,7 @@ export const prerender = false;
 
 import type { APIRoute } from 'astro';
 import nodemailer from 'nodemailer';
+import { guardSubmission } from '../../lib/mail-guard.js';
 
 export const POST: APIRoute = async ({ request }) => {
   try {
@@ -139,11 +140,19 @@ export const POST: APIRoute = async ({ request }) => {
       `<p style="margin:16px 0 0;font-size:12px;color:#94a3b8">Page URL: <a href="${esc(pageUrl)}" style="color:#94a3b8">${esc(pageUrl)}</a></p></body>`,
     );
 
-    await transporter.sendMail({
+    // Flood guard (src/lib/mail-guard.js): marks the subject; during a flood
+    // with an unusable address nothing is sent and the submission is logged.
+    // The browser gets the normal reply either way.
+    const guard = await guardSubmission(request, email, {
+      form: 'Quote', name, email, phone, team, product, quantity, deadline, message,
+      artwork: artworkName, pageUrl,
+    }, 'thevolleyballuniforms.com');
+
+    if (guard.sendOffice) await transporter.sendMail({
       from:    `"${fromName}" <${fromMail}>`,
       to:      smtpTo,
       replyTo,
-      subject: `New Quote Request — ${team}${product ? ` | ${product}` : ''}`,
+      subject: guard.tag(`New Quote Request — ${team}${product ? ` | ${product}` : ''}`),
       text: [
         `Name: ${name}`, `Email: ${email}`, team && `Team: ${team}`,
         product && `Product: ${product}`, '', source,

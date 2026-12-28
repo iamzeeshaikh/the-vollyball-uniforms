@@ -7,6 +7,7 @@ import type { APIRoute } from 'astro';
 import nodemailer from 'nodemailer';
 import { products, minQty, MAX_QTY, SHIP_COUNTRIES } from '../../data/products';
 import { spamReasons } from '../../data/spam.js';
+import { guardSubmission, fileSummary } from '../../lib/mail-guard.js';
 
 const SITE = 'https://thevolleyballuniforms.com';
 const MAX_FILE = 4 * 1024 * 1024;
@@ -84,10 +85,14 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const itemHtml = `<table style="font-family:sans-serif;border-collapse:collapse">${lines.map((l) => `<tr><td ${td}><a href="${l.url}">${esc(l.name)}</a></td><td ${td}>${l.qty} x ${money(l.price)}</td><td ${td} align="right">${money(l.total)}</td></tr>`).join('')}<tr><td ${td}>Shipping</td><td ${td}></td><td ${td} align="right">Free</td></tr><tr><th align="left" ${td}>Total</th><td ${td}></td><th ${td} align="right">${money(total)}</th></tr></table>`;
   const office = [`PAYMENT: ${payLine}`, spamLine, `Order ${ref}`, '', itemText, `Total: ${money(total)} (free shipping)`, '', `Name: ${v.name}`, `Email: ${v.email}`, `Phone: ${v.phone}`, v.company ? `Team: ${v.company}` : '', '', 'Ship to:', address, '', v.notes ? `Notes: ${v.notes}` : '', 'Site: thevolleyballuniforms.com'].filter((x) => x !== '').join('\n');
 
-  try {
+  // Flood guard (src/lib/mail-guard.js): no buyer copy to a test/dead domain or
+  // during a flood; flood + unusable address = nothing sent, submission logged.
+  const guard = await guardSubmission(request, v.email, { form: 'Order', ref, total, lines, ...v, files: fileSummary(attachments) }, 'thevolleyballuniforms.com');
+
+  if (guard.sendOffice) try {
     await mailer.sendMail({
       from, to: smtpTo, replyTo: { name: oneLine(v.name), address: oneLine(v.email) },
-      subject: `${spam.length ? '[Possible spam] ' : ''}New order ${ref}: ${money(total)}, PayPal invoice | thevolleyballuniforms.com`,
+      subject: guard.tag(`${spam.length ? '[Possible spam] ' : ''}New order ${ref}: ${money(total)}, PayPal invoice | thevolleyballuniforms.com`),
       text: office,
       html: `<p style="font-family:sans-serif;font-size:16px;background:#fff4cc;padding:10px 12px"><b>PAYMENT:</b> ${esc(payLine)}</p>${spamLine ? `<p style="font-family:sans-serif;background:#fde3d8;padding:8px 12px">${esc(spamLine)}</p>` : ''}<h2 style="font-family:sans-serif">Order ${ref}</h2>${itemHtml}<p style="font-family:sans-serif">${esc(v.name)}<br>${esc(v.email)}<br>${esc(v.phone)}${v.company ? `<br>${esc(v.company)}` : ''}</p><p style="font-family:sans-serif"><b>Ship to</b><br>${esc(address).replace(/\n/g, '<br>')}</p>${v.notes ? `<p style="font-family:sans-serif"><b>Notes</b><br>${esc(v.notes).replace(/\n/g, '<br>')}</p>` : ''}`,
       attachments,
@@ -98,7 +103,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   }
 
   const steps = ['Our designers prepare your free mockup and email it to you.', 'You approve the design or ask for changes. Nothing is made before you approve.', 'We email a PayPal invoice. Production starts when it is paid: 10–14 business days, or 5–7 with rush.', `Your uniforms ship free to ${country.name} by tracked courier.`];
-  try {
+  if (guard.sendBuyer) try {
     await mailer.sendMail({
       from, to: { name: oneLine(v.name), address: oneLine(v.email) }, replyTo: 'Info@thevolleyballuniforms.com',
       subject: `Your order ${ref} with The Volleyball Uniforms`,
