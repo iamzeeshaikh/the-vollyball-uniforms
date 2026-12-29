@@ -26,6 +26,8 @@ const specs = [
 ];
 
 const faqs = [
+  { question: 'Can we order only the team volleyball jerseys and add the rest later?', answer: 'Yes. Many teams start with jerseys and shorts, then add warm-ups or hoodies once the season budget allows. We keep your design on file, so the later pieces match.' },
+  { question: 'What should a club volleyball uniform package include?', answer: 'Most clubs need a team jersey, shorts, a libero jersey in a contrasting color and a practice jersey. Travel teams often add a hoodie. Tell us which pieces you want and we price that list.' },
   { question: 'What is included in a volleyball team kit?', answer: 'A volleyball team kit is fully configurable. Standard components include game jerseys, matching game shorts, and practice jerseys. Extended kits add warm-up suits, hoodies, team socks, and compression layers. You choose exactly which components to include based on your program\'s needs and budget.' },
   { question: 'Is ordering a team kit cheaper than ordering items separately?', answer: 'Yes. Bundling multiple apparel types into a single team kit order qualifies for package pricing that produces meaningful savings compared to ordering each item as a separate purchase. The more items included, the better the package pricing.' },
   { question: 'Can different players have different sizes within the same kit?', answer: 'Yes. Every component in the team kit is sized individually per player. You submit a complete roster with each player\'s size for each item and we produce everything to specification. Player-specific names and numbers are included.' },
@@ -66,8 +68,8 @@ import InlineQuoteSection from '../../components/InlineQuoteSection.astro';
 ---
 
 <BaseLayout
-  title="Volleyball Team Kits — Complete Custom Packages | The Volleyball Uniforms"
-  description="Complete volleyball team kit packages. Jerseys, shorts, warm-ups, hoodies & socks in one coordinated order for schools, clubs & leagues. Free mockup."
+  title="Volleyball Uniform Packages and Team Kits | The Volleyball Uniforms"
+  description="Volleyball uniform packages for clubs, schools and leagues: team jerseys, shorts, warm-ups, hoodies and socks in one order. You pick the pieces. Free mockup."
   schema={schema}
   canonical="https://thevolleyballuniforms.com/volleyball-team-kits/"
   ogImage={product.images[0]}
@@ -82,7 +84,7 @@ import InlineQuoteSection from '../../components/InlineQuoteSection.astro';
         <ProductGallery images={product.images} productName={product.name} />
         <div>
           <div class="text-sm text-electric-600 font-semibold mb-2">Team Packages</div>
-          <h1 class="text-4xl font-extrabold text-navy-950 mb-4 leading-tight">Volleyball Team Kits</h1>
+          <h1 class="text-4xl font-extrabold text-navy-950 mb-4 leading-tight">Volleyball Uniform Packages and Team Kits</h1>
           <div class="flex items-center gap-2 mb-4">
             <div class="flex gap-0.5">{[1,2,3,4,5].map(() => <svg class="w-5 h-5 text-gold-400" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>)}</div>
             <span class="text-sm text-gray-500">4.9 / 5 (142 reviews)</span>
@@ -109,6 +111,20 @@ import InlineQuoteSection from '../../components/InlineQuoteSection.astro';
     <div class="max-w-4xl mx-auto px-4 prose-custom">
       <h2>What a Complete Team Kit Should Include vs. What It Actually Needs</h2>
       <p>The most complete volleyball team kit includes game jerseys, matching game shorts, a libero jersey, practice jerseys, warm-up suits, hoodies, compression shirts, and custom socks — a comprehensive apparel system that covers every context in which your team appears. But most programs don't need everything in that list to build a functional, professional-looking kit. A recreational youth league needs game jerseys and shorts. A competitive high school program needs game jerseys, shorts, a libero jersey, and warm-up suits at minimum. A travel club program benefits from adding practice jerseys and possibly hoodies for travel days. We build team kits around what your program actually uses rather than a fixed bundle. Understanding your competition level, training schedule, and travel requirements helps us configure a kit that covers genuine needs without budget waste on items your players won't use.</p>
+
+      <h2>Volleyball Uniform Packages by Type of Team</h2>
+      <p>Start with the row that sounds like your team, then add or remove pieces. Nothing in a package is fixed.</p>
+      <div class="overflow-x-auto"><table>
+        <thead><tr><th>Team</th><th>Start with</th><th>Add if you need it</th></tr></thead>
+        <tbody>
+          <tr><td>Youth or rec league</td><td>Team jersey and shorts</td><td>Team socks</td></tr>
+          <tr><td>High school</td><td>Team jersey, shorts, libero jersey, warm-up suit</td><td>Practice jersey</td></tr>
+          <tr><td>Travel club</td><td>Team jersey, shorts, libero jersey, practice jersey</td><td>Hoodie for travel days</td></tr>
+          <tr><td>Adult league</td><td>Team jersey</td><td>Shorts and socks</td></tr>
+        </tbody>
+      </table></div>
+      <p>For school teams, read the <a href="/high-school-volleyball-uniforms/">high school volleyball uniform options</a> before you send the list. Numbers and the libero jersey are the two details most often left off a school order.</p>
+      <p>When you ask for a price, send the number of players, the pieces each one gets and the date of your first match. That is enough for a mockup and a quote.</p>
 
       <h2>How Team Kits Simplify Budget Planning and Procurement</h2>
       <p>Separate apparel purchases — jerseys from one supplier, shorts from another, warm-ups from a third — create three separate procurement events, three separate invoices, and three separate design approvals. Visual consistency suffers because different vendors use different color calibration processes. Budget planning is harder because costs are fragmented across multiple transactions. A team kit order consolidates all of this into a single quote, single invoice, and single design consultation. Athletic directors and club administrators who manage multiple sports programs find the team kit model significantly easier to administer than individual product purchases. Purchase orders, budget line items, and delivery logistics all simplify when the entire apparel program comes from one source on one timeline.</p>
