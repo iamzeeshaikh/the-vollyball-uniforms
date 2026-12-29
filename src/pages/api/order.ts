@@ -104,12 +104,16 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
 
   const steps = ['Our designers prepare your free mockup and email it to you.', 'You approve the design or ask for changes. Nothing is made before you approve.', 'We email a PayPal invoice. Production starts when it is paid: 10–14 business days, or 5–7 with rush.', `Your uniforms ship free to ${country.name} by tracked courier.`];
   if (guard.sendBuyer) try {
-    await mailer.sendMail({
+    await Promise.race([
+      mailer.sendMail({
       from, to: { name: oneLine(v.name), address: oneLine(v.email) }, replyTo: 'Info@thevolleyballuniforms.com',
       subject: `Your order ${ref} with The Volleyball Uniforms`,
       text: [`Hi ${v.name},`, '', `Thank you for your order ${ref}.`, '', itemText, 'Shipping: free', `Total: ${money(total)}`, 'Payment: PayPal invoice after you approve your design', '', 'What happens next:', ...steps.map((s, i) => `${i + 1}. ${s}`), '', `Ship to:\n${address}`, '', 'Questions? Call +1 213-449-3746 or reply to this email.', 'The Volleyball Uniforms'].join('\n'),
       html: `<div style="font-family:sans-serif;font-size:15px;line-height:1.5"><p>Hi ${esc(v.name)},</p><p>Thank you for your order <b>${ref}</b>.</p>${itemHtml}<p><b>Payment:</b> PayPal invoice after you approve your design</p><p><b>What happens next</b></p><ol>${steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol><p><b>Ship to</b><br>${esc(address).replace(/\n/g, '<br>')}</p><p>Questions? Call +1 213-449-3746 or reply to this email.</p><p>The Volleyball Uniforms</p></div>`,
-    });
+    }),
+      // A hanging copy must not keep the buyer waiting for an order we already have.
+      new Promise((_, reject) => { setTimeout(() => reject(new Error('buyer copy timed out')), 8000).unref(); }),
+    ]);
   } catch (err) {
     console.error('order buyer copy failed', err instanceof Error ? err.message : err, ref);
   }
